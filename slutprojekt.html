@@ -20,25 +20,49 @@
     }
 */
 
-  var wall1 = { x: 100, y: 100, width: 30, height: 1000, color:"black" }
-  var wall2 = { x: 100, y: 100, width: 200, height: 30, color:"black" }
-  var wall3 = { x: 300, y: 100, width: 200, height: 30, color:"black" }
-  var wall4 = { x: 200, y: 200, width: 200, height: 30, color:"black" }
-  var wall5 = { x: 285, y: 130, width: 30, height: 90, color:"black" }
-  var wall6 = { x: 300, y: 290, width: 30, height: 90, color:"black" }
-  var wall7 = { x: 300, y: 290, width: 30, height: 90, color:"black" }
-  var wall8 = { x: 300, y: 290, width: 30, height: 90, color:"black" }
-  var wall9 = { x: 500, y: 100, width: 30, height: 200, color:"black" }
-  var wall10 = { x: 500, y: 375, width: 30, height: 250, color:"black" }
-  var wall11 = { x: 500, y: 440, width: 30, height: 250, color:"black" }
-  var wall12 = { x: 200, y: 440, width: 100, height: 30, color:"black" }
-  var wall13 = { x: 130, y: 520, width: 100, height: 30, color:"black" }
-  var wall14 = { x: 380, y: 325, width: 70, height: 30, color:"black" }
-  var wall15 = { x: 330, y: 500, width: 90, height: 30, color:"black" }
-  var wall16 = { x: 420, y: 420, width: 90, height: 30, color:"black" }
-  var wall17 = { x: 420, y: 420, width: 90, height: 30, color:"black" }
-  
+    // 1. Alla vägg-objekt kommer i framtiden behöva vara en array. 
+    // 2. AI kan använda HUR du har skapat dina väggar för att skapa resten av väggarna på ett enkelt sätt. 
+    // 3. AI KOMMER att göra FEL! Det betyder att vi kommer behöva prata med AI för att rätta till felen. 
 
+  var walls = [
+    { x: 100, y: 100, width: 30, height: 60, color:"black" },
+    { x: 100, y: 100, width: 200, height: 30, color:"black" },
+    { x: 300, y: 100, width: 200, height: 30, color:"black" },
+    { x: 200, y: 200, width: 200, height: 30, color:"black" },
+    { x: 285, y: 130, width: 30, height: 90, color:"black" },
+    { x: 300, y: 290, width: 30, height: 90, color:"black" },
+    { x: 200, y: 200, width: 30, height: 90, color:"black" },
+    { x: 100, y: 350, width: 120, height: 30, color:"black" },
+    { x: 500, y: 100, width: 30, height: 200, color:"black" },
+    { x: 500, y: 375, width: 30, height: 250, color:"black" },
+    { x: 300, y: 440, width: 30, height: 250, color:"black" },
+    { x: 200, y: 440, width: 100, height: 30, color:"black" },
+    { x: 130, y: 520, width: 100, height: 30, color:"black" },
+    { x: 380, y: 325, width: 70, height: 30, color:"black" },
+    { x: 330, y: 500, width: 90, height: 30, color:"black" },
+    { x: 420, y: 420, width: 90, height: 30, color:"black" },
+    { x: 400, y: 420, width: 90, height: 30, color:"black" },
+    { x: 100, y: 600, width: 200, height: 30, color:"black" },
+    { x: 300, y: 660, width: 30, height: 50, color:"black" },
+    { x: 300, y: 790, width: 30, height: 180, color:"black" },
+    { x: 200, y: 700, width: 130, height: 30, color:"black" },
+    { x: 200, y: 850, width: 130, height: 30, color:"black" },
+    { x: 100, y: 240, width: 30, height: 860, color:"black" },
+    { x: 500, y: 300, width: 30, height: 75, color:"black" },
+    { x: 500, y: 625, width: 30, height: 430, color:"black" },
+    { x: 100, y: 1055, width: 340, height: 30, color:"black" },
+    { x: 330, y: 700, width: 80, height: 30, color:"black" },
+    { x: 470, y: 700, width: 30, height: 30, color:"black" },
+    { x: 330, y: 790, width: 90, height: 30, color:"black" },
+    { x: 480, y: 790, width: 20, height: 30, color:"black" },
+    { x: 330, y: 850, width: 80, height: 30, color:"black" },
+    { x: 470, y: 850, width: 30, height: 30, color:"black" },
+    { x: 130, y: 970, width: 200, height: 30, color:"black" },
+    { x: 390, y: 970, width: 30, height: 30, color:"black" },
+    { x: 480, y: 970, width: 20, height: 30, color:"black" },
+    { x: 390, y: 1000, width: 30, height: 55, color:"black" }
+  ];
+  
 
 
 
@@ -46,26 +70,45 @@
     clearScreen();
     circle(player.x, player.y, player.size, player.color);
 
-    // Använd wall1's egenskaper
-    rectangle(100, 100, 30, 1000, "black")
+    // Använd första väggens egenskaper
+    rectangle(walls[0].x, walls[0].y, walls[0].width, walls[0].height, walls[0].color)
 
     // Skapa fler väggar 
-    rectangle(100, 100, 200, 30, "black")
-    rectangle(300, 100, 200, 30, "black")
-    rectangle(200, 200, 200, 30, "black")
-    rectangle(285, 130, 30, 90, "black")
-    rectangle(300, 290, 30, 90, "black")
-    rectangle(200, 200, 30, 90, "black")
-    rectangle(100, 350, 200, 30, "black")
-    rectangle(500, 100, 30, 200, "black" )
-    rectangle(500, 375, 30, 250, "black")
-    rectangle(300, 440, 30, 250, "black")
-    rectangle(200, 440, 100, 30, "black")
-    rectangle(130, 520, 100, 30, "black")
-    rectangle(380, 325, 70, 30, "black")
-    rectangle(330, 500, 90, 30, "black")
-    rectangle(420, 420, 90, 30, "black")
-    rectangle(400, 420, 90, 30, "black")
+    rectangle(walls[1].x, walls[1].y, walls[1].width, walls[1].height, walls[1].color)
+    rectangle(walls[2].x, walls[2].y, walls[2].width, walls[2].height, walls[2].color)
+    rectangle(walls[3].x, walls[3].y, walls[3].width, walls[3].height, walls[3].color)
+    rectangle(walls[4].x, walls[4].y, walls[4].width, walls[4].height, walls[4].color)
+    rectangle(walls[5].x, walls[5].y, walls[5].width, walls[5].height, walls[5].color)
+    rectangle(walls[6].x, walls[6].y, walls[6].width, walls[6].height, walls[6].color)
+    rectangle(walls[7].x, walls[7].y, walls[7].width, walls[7].height, walls[7].color)
+    rectangle(walls[8].x, walls[8].y, walls[8].width, walls[8].height, walls[8].color)
+    rectangle(walls[9].x, walls[9].y, walls[9].width, walls[9].height, walls[9].color)
+    rectangle(walls[10].x, walls[10].y, walls[10].width, walls[10].height, walls[10].color)
+    rectangle(walls[11].x, walls[11].y, walls[11].width, walls[11].height, walls[11].color)
+    rectangle(walls[12].x, walls[12].y, walls[12].width, walls[12].height, walls[12].color)
+    rectangle(walls[13].x, walls[13].y, walls[13].width, walls[13].height, walls[13].color)
+    rectangle(walls[14].x, walls[14].y, walls[14].width, walls[14].height, walls[14].color)
+    rectangle(walls[15].x, walls[15].y, walls[15].width, walls[15].height, walls[15].color)
+    rectangle(walls[16].x, walls[16].y, walls[16].width, walls[16].height, walls[16].color)
+    rectangle(walls[17].x, walls[17].y, walls[17].width, walls[17].height, walls[17].color)
+    rectangle(walls[18].x, walls[18].y, walls[18].width, walls[18].height, walls[18].color)
+    rectangle(walls[19].x, walls[19].y, walls[19].width, walls[19].height, walls[19].color)
+    rectangle(walls[20].x, walls[20].y, walls[20].width, walls[20].height, walls[20].color)
+    rectangle(walls[21].x, walls[21].y, walls[21].width, walls[21].height, walls[21].color)
+    rectangle(walls[22].x, walls[22].y, walls[22].width, walls[22].height, walls[22].color)
+    rectangle(walls[23].x, walls[23].y, walls[23].width, walls[23].height, walls[23].color)
+    rectangle(walls[24].x, walls[24].y, walls[24].width, walls[24].height, walls[24].color)
+    rectangle(walls[25].x, walls[25].y, walls[25].width, walls[25].height, walls[25].color)
+    rectangle(walls[26].x, walls[26].y, walls[26].width, walls[26].height, walls[26].color)
+    rectangle(walls[27].x, walls[27].y, walls[27].width, walls[27].height, walls[27].color)
+    rectangle(walls[28].x, walls[28].y, walls[28].width, walls[28].height, walls[28].color)
+    rectangle(walls[29].x, walls[29].y, walls[29].width, walls[29].height, walls[29].color)
+    rectangle(walls[30].x, walls[30].y, walls[30].width, walls[30].height, walls[30].color)
+    rectangle(walls[31].x, walls[31].y, walls[31].width, walls[31].height, walls[31].color)
+    rectangle(walls[32].x, walls[32].y, walls[32].width, walls[32].height, walls[32].color)
+    rectangle(walls[33].x, walls[33].y, walls[33].width, walls[33].height, walls[33].color)
+    rectangle(walls[34].x, walls[34].y, walls[34].width, walls[34].height, walls[34].color)
+    rectangle(walls[35].x, walls[35].y, walls[35].width, walls[35].height, walls[35].color)
 
 
 
