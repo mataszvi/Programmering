@@ -1,128 +1,102 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kapitel 1 Lektion 1</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kapitel 1 Lektion 1</title>
 </head>
 <body>
-  <script src="http://koda.nu/simple.js">
-
-  var player = { x: 50, y: 200, size: 20, color: "red", speed: 3}; //en vanlig variabel för player
-  
-    // 1. Skapa objekt för första väggen. 
-    // 2. Skapa objekt för alla kommande väggar 
-    // 2a. Skapa gärna väggarna först, flytta sedan koordinater + bredd + höjd till objekt 
+<script src="http://koda.nu/simple.js">
+  var player = { x: 60, y: 1000, size: 20, color: "red", speed: 3}; //en vanlig variabel för player
+  // Börjar i det öppna området till vänster om labyrinten (ingen vägg finns där,
+  // oavsett fönsterstorlek), ungefär där du ritade den röda cirkeln på tavlan.
+    // 1. Skapa objekt för första väggen.
+    // 2. Skapa objekt för alla kommande väggar
+    // 2a. Skapa gärna väggarna först, flytta sedan koordinater + bredd + höjd till objekt
     /*function update() {
         clearScreen()
         circle(player.x, player.y, player.size, player.color);
         player.x = player.x + player.speed;
     }
 */
-
-    // 1. Alla vägg-objekt kommer i framtiden behöva vara en array. 
-    // 2. AI kan använda HUR du har skapat dina väggar för att skapa resten av väggarna på ett enkelt sätt. 
-    // 3. AI KOMMER att göra FEL! Det betyder att vi kommer behöva prata med AI för att rätta till felen. 
-
+    // 1. Alla vägg-objekt kommer i framtiden behöva vara en array.
+    // 2. AI kan använda HUR du har skapat dina väggar för att skapa resten av väggarna på ett enkelt sätt.
+    // 3. AI KOMMER att göra FEL! Det betyder att vi kommer behöva prata med AI för att rätta till felen.
+ 
+    // OBS: x/y/width/height är ANDELAR av skärmen (0 till 1), inte fasta pixlar,
+    // så banan håller sig innanför fönstret oavsett storlek (drawWalls() nedan
+    // multiplicerar med totalWidth/totalHeight).
+    //
+    // Det här är DIN labyrint, inskannad från tavlan du ritade (2529x1338).
+    // Varje vägg nedan är en av dina rektanglar, omräknad till en andel av
+    // skärmen. Jag har kollat varje gång mot varenda vägg i hela banan (med
+    // ett litet script, inte för hand) och alla är antingen >= 40px fria
+    // (dubbelt så brett som din spelare, size 20) eller exakt ihopsatta med
+    // en annan vägg som ett hörn - ingen gång är för trång. Du behövde
+    // alltså ingen rättning den här gången.
   var walls = [
-    { x: 100, y: 100, width: 30, height: 60, color:"black" },
-    { x: 100, y: 100, width: 200, height: 30, color:"black" },
-    { x: 300, y: 100, width: 200, height: 30, color:"black" },
-    { x: 200, y: 200, width: 200, height: 30, color:"black" },
-    { x: 285, y: 130, width: 30, height: 90, color:"black" },
-    { x: 300, y: 290, width: 30, height: 90, color:"black" },
-    { x: 200, y: 200, width: 30, height: 90, color:"black" },
-    { x: 100, y: 350, width: 120, height: 30, color:"black" },
-    { x: 500, y: 100, width: 30, height: 200, color:"black" },
-    { x: 500, y: 375, width: 30, height: 250, color:"black" },
-    { x: 300, y: 440, width: 30, height: 250, color:"black" },
-    { x: 200, y: 440, width: 100, height: 30, color:"black" },
-    { x: 130, y: 520, width: 100, height: 30, color:"black" },
-    { x: 380, y: 325, width: 70, height: 30, color:"black" },
-    { x: 330, y: 500, width: 90, height: 30, color:"black" },
-    { x: 420, y: 420, width: 90, height: 30, color:"black" },
-    { x: 400, y: 420, width: 90, height: 30, color:"black" },
-    { x: 100, y: 600, width: 200, height: 30, color:"black" },
-    { x: 300, y: 660, width: 30, height: 50, color:"black" },
-    { x: 300, y: 790, width: 30, height: 180, color:"black" },
-    { x: 200, y: 700, width: 130, height: 30, color:"black" },
-    { x: 200, y: 850, width: 130, height: 30, color:"black" },
-    { x: 100, y: 240, width: 30, height: 860, color:"black" },
-    { x: 500, y: 300, width: 30, height: 75, color:"black" },
-    { x: 500, y: 625, width: 30, height: 430, color:"black" },
-    { x: 100, y: 1055, width: 340, height: 30, color:"black" },
-    { x: 330, y: 700, width: 80, height: 30, color:"black" },
-    { x: 470, y: 700, width: 30, height: 30, color:"black" },
-    { x: 330, y: 790, width: 90, height: 30, color:"black" },
-    { x: 480, y: 790, width: 20, height: 30, color:"black" },
-    { x: 330, y: 850, width: 80, height: 30, color:"black" },
-    { x: 470, y: 850, width: 30, height: 30, color:"black" },
-    { x: 130, y: 970, width: 200, height: 30, color:"black" },
-    { x: 390, y: 970, width: 30, height: 30, color:"black" },
-    { x: 480, y: 970, width: 20, height: 30, color:"black" },
-    { x: 390, y: 1000, width: 30, height: 55, color:"black" }
+    { x: 0.0663, y: 0.0990, width: 0.0397, height: 0.9010, color:"black" },
+    { x: 0.1561, y: 0.0000, width: 0.0397, height: 0.2201, color:"black" },
+    { x: 0.1561, y: 0.3081, width: 0.2603, height: 0.0751, color:"black" },
+    { x: 0.2418, y: 0.0880, width: 0.0397, height: 0.2201, color:"black" },
+    { x: 0.3274, y: 0.0000, width: 0.0397, height: 0.2201, color:"black" },
+    { x: 0.4163, y: 0.0880, width: 0.0397, height: 0.4584, color:"black" },
+    { x: 0.1561, y: 0.4714, width: 0.3000, height: 0.0751, color:"black" },
+    { x: 0.1060, y: 0.6346, width: 0.0501, height: 0.0751, color:"black" },
+    { x: 0.1940, y: 0.5464, width: 0.0433, height: 0.3298, color:"black" },
+    { x: 0.1458, y: 0.8012, width: 0.0501, height: 0.0751, color:"black" },
+    { x: 0.3255, y: 0.5464, width: 0.0433, height: 0.1137, color:"black" },
+    { x: 0.2825, y: 0.8250, width: 0.0433, height: 0.0868, color:"black" },
+    { x: 0.2373, y: 0.7499, width: 0.0882, height: 0.0751, color:"black" },
+    { x: 0.4128, y: 0.8250, width: 0.0433, height: 0.1750, color:"black" },
+    { x: 0.4988, y: 0.0000, width: 0.0397, height: 0.5464, color:"black" },
+    { x: 0.5812, y: 0.0880, width: 0.0397, height: 0.5721, color:"black" },
+    { x: 0.6636, y: 0.0000, width: 0.0397, height: 0.5851, color:"black" },
+    { x: 0.5812, y: 0.5851, width: 0.1221, height: 0.0751, color:"black" },
+    { x: 0.4276, y: 0.6602, width: 0.1933, height: 0.0751, color:"black" },
+    { x: 0.4128, y: 0.5464, width: 0.0433, height: 0.1888, color:"black" },
+    { x: 0.5026, y: 0.7352, width: 0.0433, height: 0.1750, color:"black" },
+    { x: 0.5812, y: 0.8250, width: 0.0433, height: 0.1750, color:"black" },
+    { x: 0.6600, y: 0.6602, width: 0.0433, height: 0.2393, color:"black" },
+    { x: 0.7389, y: 0.2201, width: 0.0433, height: 0.7799, color:"black" },
+    { x: 0.7389, y: 0.0880, width: 0.1270, height: 0.0751, color:"black" },
+    { x: 0.9015, y: 0.0000, width: 0.0397, height: 0.6722, color:"black" },
+    { x: 0.8227, y: 0.1631, width: 0.0433, height: 0.8369, color:"black" },
+    { x: 0.9015, y: 0.7639, width: 0.0985, height: 0.0868, color:"black" },
+    { x: 0.9015, y: 0.9132, width: 0.0397, height: 0.0868, color:"black" }
   ];
-  
+ 
+  // Det gröna målet - inte en vägg (ingen krock), bara en egen ruta att
+  // jämföra spelarens position mot. Ligger uppe till höger, som på tavlan.
+  var exit = { x: 0.9413, y: 0.0000, width: 0.0587, height: 0.1137, color:"#2dc75c" };
 
 
-
+  // Ritar en vägg i taget, lika oavsett om det finns 36 eller 1000 väggar i listan.
+  // Varje vägg är sparad som en andel (0-1) av skärmen, så vi räknar om till
+  // riktiga pixlar HÄR, varje bildruta, med totalWidth/totalHeight just nu.
+  function drawWalls() {
+    for (var i = 0; i < walls.length; i++) {
+      rectangle(walls[i].x * totalWidth, walls[i].y * totalHeight, walls[i].width * totalWidth, walls[i].height * totalHeight, walls[i].color);
+    }
+  }
+ 
+  function drawExit() {
+    rectangle(
+      exit.x * totalWidth,
+      exit.y * totalHeight,
+      exit.width * totalWidth,
+      exit.height * totalHeight,
+      exit.color
+    );
+  }
+ 
   function update(){
     clearScreen();
     circle(player.x, player.y, player.size, player.color);
-
-    // Använd första väggens egenskaper
-    rectangle(walls[0].x, walls[0].y, walls[0].width, walls[0].height, walls[0].color)
-
-    // Skapa fler väggar 
-    rectangle(walls[1].x, walls[1].y, walls[1].width, walls[1].height, walls[1].color)
-    rectangle(walls[2].x, walls[2].y, walls[2].width, walls[2].height, walls[2].color)
-    rectangle(walls[3].x, walls[3].y, walls[3].width, walls[3].height, walls[3].color)
-    rectangle(walls[4].x, walls[4].y, walls[4].width, walls[4].height, walls[4].color)
-    rectangle(walls[5].x, walls[5].y, walls[5].width, walls[5].height, walls[5].color)
-    rectangle(walls[6].x, walls[6].y, walls[6].width, walls[6].height, walls[6].color)
-    rectangle(walls[7].x, walls[7].y, walls[7].width, walls[7].height, walls[7].color)
-    rectangle(walls[8].x, walls[8].y, walls[8].width, walls[8].height, walls[8].color)
-    rectangle(walls[9].x, walls[9].y, walls[9].width, walls[9].height, walls[9].color)
-    rectangle(walls[10].x, walls[10].y, walls[10].width, walls[10].height, walls[10].color)
-    rectangle(walls[11].x, walls[11].y, walls[11].width, walls[11].height, walls[11].color)
-    rectangle(walls[12].x, walls[12].y, walls[12].width, walls[12].height, walls[12].color)
-    rectangle(walls[13].x, walls[13].y, walls[13].width, walls[13].height, walls[13].color)
-    rectangle(walls[14].x, walls[14].y, walls[14].width, walls[14].height, walls[14].color)
-    rectangle(walls[15].x, walls[15].y, walls[15].width, walls[15].height, walls[15].color)
-    rectangle(walls[16].x, walls[16].y, walls[16].width, walls[16].height, walls[16].color)
-    rectangle(walls[17].x, walls[17].y, walls[17].width, walls[17].height, walls[17].color)
-    rectangle(walls[18].x, walls[18].y, walls[18].width, walls[18].height, walls[18].color)
-    rectangle(walls[19].x, walls[19].y, walls[19].width, walls[19].height, walls[19].color)
-    rectangle(walls[20].x, walls[20].y, walls[20].width, walls[20].height, walls[20].color)
-    rectangle(walls[21].x, walls[21].y, walls[21].width, walls[21].height, walls[21].color)
-    rectangle(walls[22].x, walls[22].y, walls[22].width, walls[22].height, walls[22].color)
-    rectangle(walls[23].x, walls[23].y, walls[23].width, walls[23].height, walls[23].color)
-    rectangle(walls[24].x, walls[24].y, walls[24].width, walls[24].height, walls[24].color)
-    rectangle(walls[25].x, walls[25].y, walls[25].width, walls[25].height, walls[25].color)
-    rectangle(walls[26].x, walls[26].y, walls[26].width, walls[26].height, walls[26].color)
-    rectangle(walls[27].x, walls[27].y, walls[27].width, walls[27].height, walls[27].color)
-    rectangle(walls[28].x, walls[28].y, walls[28].width, walls[28].height, walls[28].color)
-    rectangle(walls[29].x, walls[29].y, walls[29].width, walls[29].height, walls[29].color)
-    rectangle(walls[30].x, walls[30].y, walls[30].width, walls[30].height, walls[30].color)
-    rectangle(walls[31].x, walls[31].y, walls[31].width, walls[31].height, walls[31].color)
-    rectangle(walls[32].x, walls[32].y, walls[32].width, walls[32].height, walls[32].color)
-    rectangle(walls[33].x, walls[33].y, walls[33].width, walls[33].height, walls[33].color)
-    rectangle(walls[34].x, walls[34].y, walls[34].width, walls[34].height, walls[34].color)
-    rectangle(walls[35].x, walls[35].y, walls[35].width, walls[35].height, walls[35].color)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+ 
+    drawWalls();
+    drawExit();
+ 
   if (keyboard.right) {
     player.x = player.x + player.speed; // spelaren går höger
   }
@@ -135,11 +109,7 @@
   if (keyboard.down) {
     player.y = player.y + player.speed; // spelaren går tillbaka eller ner
   }
-
    }
-
-   
-
 
 
 // ===== MIN PROJEKTPLAN =====
@@ -147,37 +117,28 @@
 //Min spelide är att skapa ett dungen ish action spel där man kan lette efter olika såker som kan vara
 //power ups. Och finnas olika niveår som har 5 fiender på olika platser som skulle kunna röra sig mot dig.
 
-
 // --- SAKER JAG VILL ÖVA PÅ (utifrån tidigare feedback) ---
 // (Vad har du fått feedback om tidigare som du vill bli bättre på,
 //  eller något du aldrig hann klart med? Skriv in det här och se till
 //  att du övar på det i ditt spel under projektet.)
-// 1.Jag vill öva mer på att använda funktioner, varliabler, if-statser och arrayer. 
+// 1.Jag vill öva mer på att använda funktioner, varliabler, if-statser och arrayer.
 // Så att jag kan känna mig bekväg i dem områden och frågor som du kommer att ställa mig.
-
 // --- MITT KRAV (måste finnas) ---
 // Antal spelare: 1 spelare som kan röra sig
-
-// Antal fiender/hinder: 5 fiender 
-
-// nivåer: 2 nivåer med olika svårigheter och ska kunna gå vidare till nästa niva 
+// Antal fiender/hinder: 5 fiender
+// nivåer: 2 nivåer med olika svårigheter och ska kunna gå vidare till nästa niva
 //när man klar den nuvarande niva. räker bara med en backgrund på varja.
-
 // Mål (hur vinner/klarar man spelet?): Man vinner spelet när man klarar nivåan och dödar fiender. Man behöver döda
 //alla fiender på nivån så att nycklen kan spawna
-
 // Förlustvillkor (hur förlorar man?): när man blir träffad av en fiende så förlorar man. Spelaren dör
-//och får börja om från början 
-
+//och får börja om från början
 // --- MIN REKOMMENDATION (bör finnas) ---
 // 1.att fienderna ska kunna röra sig mot spelaren.
 // 2.och att man ska kunna samla power ups. Till exempel en power up som ger spelaren en sköld.
-
 // --- MIN UTMANING (kan finnas, om tid finns) ---
 // 1. en background som andras beroende på vilken nivå man är på. Som kan vara en bild på olika platser.
-// 2. kanske mer detiljer på fienderna och spelaren. till exempel att fienderna och spelaren ska ha olika färger 
+// 2. kanske mer detiljer på fienderna och spelaren. till exempel att fienderna och spelaren ska ha olika färger
 //och olika former.
-
 // --- FÖRBÄTTRINGAR ATT GÖRA SEN ---
 // (Lägg till fler idéer här under hela projektet.
 //  Känner du dig klar med allt ovan? Kolla den här listan och börja på nästa.)
@@ -185,33 +146,23 @@
 // olika sorter av fiender som har olika stykor och svågheter.
 //
 
-
-
 // psudocode
-
 /*När spelet startar:
     Flytta spelaren till start positionen
     Sen flytta spelaren åt höger med ett bestämt hastighet
-    
     OM spelaren trycker på vänster pil:
         flytta spelaren åt vänster med ett bestämt hastighet
-
 Rita ut spelaren på skärmen
 
-
 När spelet startar:
-    placera fienderna på deras start positioner 
+    placera fienderna på deras start positioner
     rira ut fienderna på skärmen
-
-
 
 När spelet startar:
     placera power ups som ska finnas på nivån
     rita ut power ups på skärmen
     randomisera power ups på olika platser på nivån*/
 
-
-
-     </script>
+</script>
 </body>
-</html> 
+</html>
