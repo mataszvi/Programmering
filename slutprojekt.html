@@ -7,7 +7,8 @@
 </head>
 <body>
 <script src="http://koda.nu/simple.js">
-  var player = { x: 60, y: 1000, size: 20, color: "red", speed: 3}; //en vanlig variabel för player
+  var player = { x: 60, y: 1000, size: 25, color: "red", speedX: 5, direction: 1, directionY: 1 }; //en vanlig variabel för player
+  
   // Börjar i det öppna området till vänster om labyrinten (ingen vägg finns där,
   // oavsett fönsterstorlek), ungefär där du ritade den röda cirkeln på tavlan.
     // 1. Skapa objekt för första väggen.
@@ -34,6 +35,7 @@
     // (dubbelt så brett som din spelare, size 20) eller exakt ihopsatta med
     // en annan vägg som ett hörn - ingen gång är för trång. Du behövde
     // alltså ingen rättning den här gången.
+
   var walls = [
     { x: 0.0663, y: 0.0990, width: 0.0397, height: 0.9010, color:"black" },
     { x: 0.1561, y: 0.0000, width: 0.0397, height: 0.2201, color:"black" },
@@ -74,12 +76,27 @@
   // Ritar en vägg i taget, lika oavsett om det finns 36 eller 1000 väggar i listan.
   // Varje vägg är sparad som en andel (0-1) av skärmen, så vi räknar om till
   // riktiga pixlar HÄR, varje bildruta, med totalWidth/totalHeight just nu.
+
   function drawWalls() {
     for (var i = 0; i < walls.length; i++) {
       rectangle(walls[i].x * totalWidth, walls[i].y * totalHeight, walls[i].width * totalWidth, walls[i].height * totalHeight, walls[i].color);
     }
+
+    
+    if (player.x + player.size > totalWidth) {
+     player.direction = -2;
+    }
+    if (player.x - player.size < 0) {
+     player.direction = 1;
+    }
+    if (player.y - player.size < 0) {
+     player.directionY = 1;
+   }
+
+   
   }
- 
+
+  
   function drawExit() {
     rectangle(
       exit.x * totalWidth,
@@ -93,10 +110,10 @@
   function update(){
     clearScreen();
     circle(player.x, player.y, player.size, player.color);
- 
+    
     drawWalls();
     drawExit();
- 
+    
   if (keyboard.right) {
     player.x = player.x + player.speed; // spelaren går höger
   }
@@ -109,7 +126,11 @@
   if (keyboard.down) {
     player.y = player.y + player.speed; // spelaren går tillbaka eller ner
   }
+    console.log("test")
    }
+  
+    
+
 
 
 // ===== MIN PROJEKTPLAN =====
