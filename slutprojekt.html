@@ -7,7 +7,7 @@
 </head>
 <body>
 <script src="http://koda.nu/simple.js">
-  var player = { x: 1450, y: 1000, size: 25, color: "red", speedX: 1, direction: 5, directionY: 1 }; //en vanlig variabel för player
+  var player = { x: 50, y: 1000, size: 25, color: "red", speedX: 7, speedY: 7, directionY: 1 }; //en vanlig variabel för player
 
   // Börjar i det öppna området till vänster om labyrinten (ingen vägg finns där,
   // oavsett fönsterstorlek), ungefär där du ritade den röda cirkeln på tavlan.
@@ -37,7 +37,7 @@
     // alltså ingen rättning den här gången.
 
   var walls = [
-    { x: 0.0663, y: 0.0990, width: 0.0397, height: 0.9010, color:"black" },
+    { x: 0.0663, y: 0.0990, width: 0.0397, height: 0.9010, color:"red" },
     { x: 0.1561, y: 0.0000, width: 0.0397, height: 0.2201, color:"black" },
     { x: 0.1561, y: 0.3081, width: 0.2603, height: 0.0751, color:"black" },
     { x: 0.2418, y: 0.0880, width: 0.0397, height: 0.2201, color:"black" },
@@ -111,25 +111,47 @@
     drawWalls();
     drawExit();
     circle(player.x, player.y, player.size, player.color);
+    var prevPlayerX = player.x
+    var prevPlayerY = player.y
 
   if (keyboard.right) {
-    player.x = player.x + player.direction * player.speedX; // spelaren går höger
+    player.x = player.x + player.speedX; // spelaren går höger
   }
   if (keyboard.left) {
-    player.x = player.x - player.speed; // spelaren går vänster
+    player.x = player.x - player.speedX; // spelaren går vänster
   }
   if (keyboard.up) {
-    player.y = player.y - player.speed; // spelaren går framot eller up
+    player.y = player.y - player.speedY; // spelaren går framot eller up
   }
   if (keyboard.down) {
-    player.y = player.y + player.speed; // spelaren går tillbaka eller ner
+    player.y = player.y + player.speedY; // spelaren går tillbaka eller ner
   }
     // console.log("test")
-        if(player.x + player.size > totalWidth) {
-          player.speedX = 0
-      console.log("dd")
-    }
-   }
+  if(player.x + player.size > totalWidth) {
+    // player.speedX = 0
+    player.x = prevPlayerX
+    console.log("dd")
+
+  }
+  if(player.x - player.size < 0) {
+      player.x = prevPlayerX
+      console.log("tt")
+  }
+
+  if(player.y - player.size < 0) {
+      player.y = prevPlayerY
+      console.log("ff")
+  }
+
+  if(player.y + player.size > totalHeight) {
+    player.y = prevPlayerY
+    console.log("yy")
+  }
+}
+
+// 1. Använda krock-systemet på X-axeln på Y-axeln 
+// 2. Använda krock-systemet på walls[0]
+// 3. Ta hjälp för att loopa krocken på ALLA väggar (Tobias eller AI)
   
 
 
