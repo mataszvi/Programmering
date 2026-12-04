@@ -7,7 +7,8 @@
 </head>
 <body>
 <script src="http://koda.nu/simple.js">
-  var player = { x: 50, y: 1000, size: 25, color: "red", speedX: 7, speedY: 7, directionY: 1 }; //en vanlig variabel för player
+  var player = { x: 50, y: 200, size: 25, color: "red", speedX: 7, speedY: 7, directionY: 1 }; //en vanlig variabel för player
+  
 
   // Börjar i det öppna området till vänster om labyrinten (ingen vägg finns där,
   // oavsett fönsterstorlek), ungefär där du ritade den röda cirkeln på tavlan.
@@ -38,7 +39,7 @@
 
   var walls = [
     { x: 0.0663, y: 0.0990, width: 0.0397, height: 0.9010, color:"red" },
-    { x: 0.1561, y: 0.0000, width: 0.0397, height: 0.2201, color:"black" },
+    { x: 0.1561, y: 0.0000, width: 0.0397, height: 0.2201, color:"blue" },
     { x: 0.1561, y: 0.3081, width: 0.2603, height: 0.0751, color:"black" },
     { x: 0.2418, y: 0.0880, width: 0.0397, height: 0.2201, color:"black" },
     { x: 0.3274, y: 0.0000, width: 0.0397, height: 0.2201, color:"black" },
@@ -130,23 +131,74 @@
   if(player.x + player.size > totalWidth) {
     // player.speedX = 0
     player.x = prevPlayerX
-    console.log("dd")
+    // console.log("dd")
 
   }
   if(player.x - player.size < 0) {
       player.x = prevPlayerX
-      console.log("tt")
+      // console.log("tt")
   }
 
   if(player.y - player.size < 0) {
       player.y = prevPlayerY
-      console.log("ff")
+      // console.log("ff")
   }
 
   if(player.y + player.size > totalHeight) {
     player.y = prevPlayerY
-    console.log("yy")
+    // console.log("yy")
   }
+
+
+
+
+
+  if(
+    player.x + player.size > (walls[0].x * totalWidth) && 
+    player.x - player.size < (walls[0].x * totalWidth) + (walls[0].width * totalWidth) &&
+    player.y + player.size > (walls[0].y * totalHeight) &&
+    player.y - player.size < (walls[0].y * totalHeight) + (walls[0].height * totalHeight)) {
+      player.x = prevPlayerX
+      player.y = prevPlayerY
+  }
+
+  if(
+    player.x + player.size > (walls[1].x * totalWidth) && 
+    player.x - player.size < (walls[1].x * totalWidth) + (walls[1].width * totalWidth) &&
+    player.y + player.size > (walls[1].y * totalHeight) &&
+    player.y - player.size < (walls[1].y * totalHeight) + (walls[1].height * totalHeight)) {
+      player.x = prevPlayerX
+      player.y = prevPlayerY
+
+    }
+
+    for (let i = 1; i <= 10; i++){
+      console.log ("hej", i);
+  
+  }
+
+
+// if(player.x + player.size > walls[0].x * totalWidth && player.y > walls[0].y * totalHeight) {
+//   player.x = prevPlayerX
+// }
+
+// if(player.y + player.size > walls[0].y * totalHeight && player.x > (walls[0].x * totalWidth) ) {
+//   // console.log("daddda")
+//   player.y = prevPlayerY
+
+// }
+
+// if(player.x + player.size > walls[1].x * totalWidth && player.y > walls[1].y * totalHeight){
+//   player.x = prevPlayerX
+//   console.log("ll")
+// }
+
+// if(player.y + player.size > walls[1].y * totalWidth && player.y > (walls[1].x * totalWidth) && player.x < ((walls[1].x * totalWidth) + (walls[1].height * totalHeight))) {
+//   player.y = prevPlayerY
+//   console.log("oo")
+// }
+
+
 }
 
 // 1. Använda krock-systemet på X-axeln på Y-axeln 
