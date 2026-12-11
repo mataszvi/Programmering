@@ -8,6 +8,9 @@
 <body>
 <script src="http://koda.nu/simple.js">
   var player = { x: 1800, y: 200, size: 25, color: "red", speedX: 7, speedY: 7, directionY: 1 }; //en vanlig variabel för player
+  var enemy = { x: 1325, y: 300, size: 25, color: "blue", speedX: 7, speedY: 7, directionY: 1, directionX: 0 };
+  var enemyWasAtCorner = false
+
   
 
   // Börjar i det öppna området till vänster om labyrinten (ingen vägg finns där,
@@ -111,7 +114,9 @@
     
     drawWalls();
     drawExit();
-    circle(player.x, player.y, player.size, player.color);
+    circle(player.x, player.y, player.size, player.color); // Player
+    circle(enemy.x, enemy.y, enemy.size, enemy.color,); // Enemy
+    // enemy.x = enemy.x + enemy.speedX * enemy.direction;
     var prevPlayerX = player.x
     var prevPlayerY = player.y
 
@@ -133,6 +138,7 @@
     player.x = prevPlayerX
     // console.log("dd")
 
+    
   }
   if(player.x - player.size < 0) {
       player.x = prevPlayerX
@@ -149,12 +155,12 @@
     
   }
 
-  if( distance (player, drawExit) < 10){
+  if( distance (player.x, player.y, exit.x * totalWidth, exit.y * totalHeight) < 160){
     text(20, 70, 30, "win!", "black" )
+    console.log("yy")
   }
-  console.log("yy")
-
-for(var i = 0; i < walls.length; i++) {
+  
+  for(var i = 0; i < walls.length; i++) {
     if(
     player.x + player.size > (walls[i].x * totalWidth) && 
     player.x - player.size < (walls[i].x * totalWidth) + (walls[i].width * totalWidth) &&
@@ -162,8 +168,68 @@ for(var i = 0; i < walls.length; i++) {
     player.y - player.size < (walls[i].y * totalHeight) + (walls[i].height * totalHeight)) {
       player.x = prevPlayerX
       player.y = prevPlayerY
+    }
+
   }
-}
+  enemy.y = enemy.y + enemy.speedY * enemy.directionY
+  enemy.x = enemy.x + enemy.speedX * enemy.directionX
+
+  var enemyAtCorner = enemy.y + enemy.size >= totalHeight && enemy.x >= 1325
+  if(enemyAtCorner && !enemyWasAtCorner) {
+    if(random(1, 2) == 1) {
+      enemy.directionY = -1
+      enemy.directionX = 0
+    } else {
+      enemy.directionY = 0
+      enemy.directionX = -1
+    }
+  }
+  enemyWasAtCorner = enemyAtCorner
+
+  if(enemy.x < 1175 && enemy.directionX < 0) {
+    enemy.directionX = 1
+  }
+
+  if(enemy.x > 1325 && enemy.directionX > 0) {
+    enemy.directionX = -1
+  }
+
+  if (enemy.y - enemy.size < 0) {
+    enemy.directionY = 1
+  }
+
+
+
+
+
+// if(enemy.x < player.x){
+//   enemy.x = enemy.x + enemy.speed;
+
+// }
+
+// if(enemy.x < player.x){
+//   enemy.x = enemy.x - enemy.speed;
+  
+// }
+
+// if(enemy.y < player.y){
+//   enemy.y = enemy.y + enemy.speed;
+  
+// }
+
+
+// if(enemy.y < player.y){
+//   enemy.y = enemy.y - enemy.speed;
+  
+// }
+  
+
+
+
+  
+
+
+
 
   // if(
   //   player.x + player.size > (walls[0].x * totalWidth) && 
